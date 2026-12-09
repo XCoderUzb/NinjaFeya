@@ -15,8 +15,12 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 func _on_body(body: Node) -> void:
-	if body.has_method("take_damage") and body.get_multiplayer_authority() != owner_id:
+	if body.is_in_group("players") and body.get_multiplayer_authority() != owner_id:
 		body.take_damage.rpc(25)
+		queue_free()
+	elif body.is_in_group("enemies"):
+		body.take_damage(25)
 		queue_free()
 	elif body is StaticBody2D:
 		queue_free()
+
