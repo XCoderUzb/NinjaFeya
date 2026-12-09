@@ -22,6 +22,7 @@ var facing: int = 1
 @onready var attack_point: Marker2D = $AttackPoint
 
 func _ready() -> void:
+	add_to_group("players")
 	visual.color = SKIN_COLORS.get(GameState.current_skin, SKIN_COLORS["default"])
 
 func _physics_process(delta: float) -> void:
