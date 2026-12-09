@@ -6,27 +6,23 @@ signal died
 const SPEED := 320.0
 const JUMP_VELOCITY := -640.0
 const WALL_SLIDE_SPEED := 130.0
+const SHURIKEN_SCENE := preload("res://scenes/shuriken.tscn")
+
+const SKIN_COLORS := {
+	"default": Color(0.10, 0.10, 0.13),
+	"qizil": Color(0.85, 0.20, 0.20),
+	"yashil": Color(0.20, 0.80, 0.35),
+	"oq": Color(0.95, 0.95, 0.95),
+}
 
 var hp: int = 100
 var facing: int = 1
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var visual: ColorRect = $Body
 @onready var attack_point: Marker2D = $AttackPoint
 
-const SHURIKEN_SCENE := preload("res://shuriken.tscn")
-
-const SKIN_COLORS := {
-	"default": Color(0.10, 0.10, 0.13),
-	"qizil":   Color(0.85, 0.20, 0.20),
-	"yashil":  Color(0.20, 0.80, 0.35),
-	"oq":      Color(0.95, 0.95, 0.95),
-}
-
 func _ready() -> void:
-	apply_skin(GameState.current_skin)
-
-func apply_skin(skin: String) -> void:
-	sprite.modulate = SKIN_COLORS.get(skin, SKIN_COLORS["default"])
+	visual.color = SKIN_COLORS.get(GameState.current_skin, SKIN_COLORS["default"])
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
@@ -37,21 +33,20 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 	var dir := Input.get_axis("move_left", "move_right")
 	velocity.x = dir * SPEED
-	# Devorga yopishib surish (Ninja Arashi uslubi)
 	if is_on_wall() and dir != 0 and not is_on_floor() and velocity.y > WALL_SLIDE_SPEED:
 		velocity.y = WALL_SLIDE_SPEED
 	if dir != 0:
 		facing = 1 if dir > 0 else -1
-		sprite.flip_h = facing < 0
+		visual.scale.x = facing
 	move_and_slide()
-	_sync_pos.rpc(global_position, sprite.flip_h)
+	_sync_pos.rpc(global_position, facing)
 	if Input.is_action_just_pressed("shuriken"):
 		_throw.rpc(facing)
 
 @rpc("authority", "call_remote", "unreliable")
-func _sync_pos(pos: Vector2, flip: bool) -> void:
+func _sync_pos(pos: Vector2, face: int) -> void:
 	global_position = pos
-	sprite.flip_h = flip
+	visual.scale.x = face
 
 @rpc("any_peer", "call_local", "reliable")
 func _throw(dir: int) -> void:
