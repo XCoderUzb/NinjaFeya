@@ -1,20 +1,25 @@
 extends Node
 
-# === BU YERGA O'Z MA'LUMOTLARINGIZNI YOZING ===
-# Masalan: https://raw.githubusercontent.com/Alisher123/NinjaFeya/main/version.json
+# === BU YERGA O'Z LOGIN VA REPO NOMINGIZNI YOZING ===
 const VERSION_URL := "https://raw.githubusercontent.com/XCoderUzb/NinjaFeya/main/version.json"
 
 var http: HTTPRequest
 
 func _ready() -> void:
 	http = HTTPRequest.new()
-	http.timeout = 15.0
+	http.timeout = 20.0
 	add_child(http)
-	# O'yin ochilganda yangilanishni avtomatik tekshiradi (internet kerak bo'lsa)
+	# Oldingi sessiyada yuklangan paketni qo'llaymiz
+	_apply_saved_pack()
+	# So'ng yangilanishni tekshiramiz
 	check_updates.call_deferred()
 
+func _apply_saved_pack() -> void:
+	if FileAccess.file_exists("user://update.pck"):
+		ProjectSettings.load_resource_pack("user://update.pck", true)
+
 func check_updates() -> void:
-	# Agar internet yo'q bo'lsa — jim o'tamiz, o'yin ofline ishlayveradi
+	# Internet yo'q bo'lsa — jim o'tamiz, o'yin ofline ishlayveradi
 	if http.request(VERSION_URL) != OK:
 		return
 	var r: Array = await http.request_completed
@@ -37,13 +42,12 @@ func _download_pack(url: String, ver: int) -> void:
 	var r: Array = await http.request_completed
 	if r[0] != HTTPRequest.RESULT_SUCCESS:
 		return
-	# Yangi kontentni xotiraga saqlaymiz
 	var f := FileAccess.open("user://update.pck", FileAccess.WRITE)
 	if f == null:
 		return
 	f.store_buffer(r[3])
 	f.close()
-	# Yangi darajalar/skinlarni o'yin ichiga yuklaymiz — APK qayta o'rnatilmaydi
+	# Yangi kontentni darhol o'yin ichiga yuklaymiz
 	if ProjectSettings.load_resource_pack("user://update.pck", true):
 		GameState.game_version = ver
 		GameState.save_game()
