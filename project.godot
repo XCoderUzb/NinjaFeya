@@ -9,6 +9,7 @@
 config_version=5
 
 [application]
+run/main_scene="res://scenes/menu.tscn"
 
 config/name="Ninja Feya"
 config/features=PackedStringArray("4.7", "Forward Plus")
