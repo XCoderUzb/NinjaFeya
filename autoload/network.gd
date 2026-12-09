@@ -1,7 +1,7 @@
 extends Node
 
 const PORT := 7777
-var is_host := false
+var connected := false
 
 func host_game() -> bool:
 	var peer := ENetMultiplayerPeer.new()
