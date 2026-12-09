@@ -41,11 +41,21 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates
           mv tpz/templates ~/.local/share/godot/export_templates/4.7.2.stable
 
-      - name: Imzo kaliti va Godot sozlamalari
+      - name: Imzo kaliti (birinchi marta yaratiladi, keyin repo dan ishlatiladi)
         run: |
-          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android \
-            -keystore debug.keystore -storepass android \
-            -dname "CN=Android Debug,O=Android,C=US" -validity 9999
+          if [ ! -f debug.keystore ]; then
+            keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android \
+              -keystore debug.keystore -storepass android \
+              -dname "CN=Android Debug,O=Android,C=US" -validity 9999
+            git config user.name "build-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add debug.keystore
+            git commit -m "imzo kaliti [skip ci]"
+            git push
+          fi
+
+      - name: Godot sozlamalari
+        run: |
           mkdir -p ~/.config/godot
           cat > ~/.config/godot/editor_settings-4.tres <<EOF
           [editor_settings]
@@ -59,14 +69,25 @@ jobs:
       - name: Loyihani import qilish
         run: godot --headless --path . --import || true
 
-      - name: APK yasash
+      - name: APK va PCK yasash
         run: |
           mkdir -p build
           godot --headless --path . --export-debug "Android" build/NinjaFeya.apk
+          godot --headless --path . --export-pack "Android" build/NinjaFeya.pck
 
-      - name: Natijani GitHub Releases ga chiqarish
+      - name: version.json ni avtomatik yangilash
+        run: |
+          echo "{\"version\": ${GITHUB_RUN_NUMBER}, \"pack\": \"https://github.com/XCoderUzb/NinjaFeya/releases/latest/download/NinjaFeya.pck\"}" > version.json
+          git config user.name "build-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add version.json
+          git diff --cached --quiet || (git commit -m "v${GITHUB_RUN_NUMBER} [skip ci]" && git push)
+
+      - name: Releases ga chiqarish
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: NinjaFeya yangilanish v${{ github.run_number }}
-          files: build/NinjaFeya.apk
+          tag_name: Android
+          name: NinjaFeya Android
+          files: |
+            build/NinjaFeya.apk
+            build/NinjaFeya.pck
