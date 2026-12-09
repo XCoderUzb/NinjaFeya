@@ -16,14 +16,18 @@ const SKINS := {
 
 func _ready() -> void:
 	load_game()
+	_setup_actions()
 
-func save_game() -> void:
-	var data := {"coins": coins, "skin": current_skin,
-		"owned": owned_skins, "version": game_version}
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(data))
-		f.close()
+func _setup_actions() -> void:
+	var map := {"move_left": KEY_A, "move_right": KEY_D,
+		"jump": KEY_SPACE, "shuriken": KEY_F}
+	for action in map:
+		if InputMap.has_action(action):
+			continue
+		InputMap.add_action(action)
+		var ev := InputEventKey.new()
+		ev.physical_keycode = map[action]
+		InputMap.action_add_event(action, ev)
 
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
