@@ -57,3 +57,9 @@ offset_top = 380.0
 offset_right = 320.0
 offset_bottom = 430.0
 text = "Do'kon"
+
+[node name="Version" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 680.0
+text = "v?"
+
