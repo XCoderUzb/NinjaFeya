@@ -24,14 +24,15 @@ func _setup_actions() -> void:
 
 func save_game() -> void:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify({
-			"coins": coins,
-			"skin": current_skin,
-			"owned": owned_skins,
-			"ver": game_version,
-		}))
-		f.close()
+	if f == null:
+		return
+	f.store_string(JSON.stringify({
+		"coins": coins,
+		"skin": current_skin,
+		"owned": owned_skins,
+		"ver": game_version,
+	}))
+	f.close()
 
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
@@ -43,5 +44,6 @@ func load_game() -> void:
 	if d is Dictionary:
 		coins = int(d.get("coins", 0))
 		current_skin = String(d.get("skin", "default"))
-		owned_skins = d.get("owned", ["default"])
+		var o = d.get("owned", ["default"])
+		owned_skins = o if o is Array else ["default"]
 		game_version = int(d.get("ver", 0))
