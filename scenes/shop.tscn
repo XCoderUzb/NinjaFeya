@@ -9,19 +9,22 @@ anchor_bottom = 1.0
 script = ExtResource("1_shop")
 
 [node name="CoinsLabel" type="Label" parent="."]
-offset_left = 20.0
-offset_top = 20.0
+offset_left = 40.0
+offset_top = 30.0
 text = "Tangalar: 0"
+theme_override_font_sizes/font_size = 48
 
 [node name="List" type="VBoxContainer" parent="."]
-offset_left = 20.0
-offset_top = 70.0
-offset_right = 460.0
-offset_bottom = 650.0
+offset_left = 40.0
+offset_top = 110.0
+offset_right = 700.0
+offset_bottom = 640.0
+theme_override_constants/separation = 24
 
 [node name="BackBtn" type="Button" parent="."]
-offset_left = 20.0
+offset_left = 40.0
 offset_top = 660.0
-offset_right = 320.0
-offset_bottom = 705.0
+offset_right = 400.0
+offset_bottom = 750.0
 text = "Orqaga"
+theme_override_font_sizes/font_size = 40
