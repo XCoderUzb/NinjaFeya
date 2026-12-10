@@ -20,11 +20,16 @@ func refresh() -> void:
 	coins_label.text = "Tangalar: %d" % GameState.coins
 	for s in SKINS:
 		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 30)
 		var lbl := Label.new()
 		lbl.text = "%s — %d tanga" % [s["name"], s["price"]]
+		lbl.custom_minimum_size = Vector2(400, 90)
+		lbl.add_theme_font_size_override("font_size", 40)
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(lbl)
 		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(260, 90)
+		btn.add_theme_font_size_override("font_size", 34)
 		if s["id"] in GameState.owned_skins:
 			if GameState.current_skin == s["id"]:
 				btn.text = "Tanlangan"
