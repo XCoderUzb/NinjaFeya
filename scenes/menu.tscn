@@ -9,56 +9,65 @@ anchor_bottom = 1.0
 script = ExtResource("1_menu")
 
 [node name="Title" type="Label" parent="."]
-offset_left = 20.0
-offset_top = 20.0
+offset_left = 40.0
+offset_top = 30.0
 text = "NINJA FEYA"
+theme_override_font_sizes/font_size = 72
 
 [node name="CoinsLabel" type="Label" parent="."]
-offset_left = 20.0
-offset_top = 60.0
+offset_left = 40.0
+offset_top = 120.0
 text = "Tangalar: 0"
+theme_override_font_sizes/font_size = 40
 
 [node name="Status" type="Label" parent="."]
-offset_left = 20.0
-offset_top = 100.0
+offset_left = 40.0
+offset_top = 180.0
 text = ""
+theme_override_font_sizes/font_size = 36
 
 [node name="IPEdit" type="LineEdit" parent="."]
-offset_left = 20.0
-offset_top = 140.0
-offset_right = 320.0
-offset_bottom = 180.0
+offset_left = 40.0
+offset_top = 240.0
+offset_right = 640.0
+offset_bottom = 310.0
 placeholder_text = "Do'stingizning IP manzili"
+theme_override_font_sizes/font_size = 36
 
 [node name="HostBtn" type="Button" parent="."]
-offset_left = 20.0
-offset_top = 200.0
-offset_right = 320.0
-offset_bottom = 250.0
+offset_left = 40.0
+offset_top = 340.0
+offset_right = 640.0
+offset_bottom = 430.0
 text = "Xona ochish (hotspot)"
+theme_override_font_sizes/font_size = 40
 
 [node name="JoinBtn" type="Button" parent="."]
-offset_left = 20.0
-offset_top = 260.0
-offset_right = 320.0
-offset_bottom = 310.0
+offset_left = 40.0
+offset_top = 450.0
+offset_right = 640.0
+offset_bottom = 540.0
 text = "Ulanish"
+theme_override_font_sizes/font_size = 40
 
 [node name="PlayBtn" type="Button" parent="."]
-offset_left = 20.0
-offset_top = 320.0
-offset_right = 320.0
-offset_bottom = 370.0
+offset_left = 40.0
+offset_top = 560.0
+offset_right = 640.0
+offset_bottom = 650.0
 text = "Yakka o'yin"
+theme_override_font_sizes/font_size = 40
 
 [node name="ShopBtn" type="Button" parent="."]
-offset_left = 20.0
-offset_top = 380.0
-offset_right = 320.0
-offset_bottom = 430.0
+offset_left = 40.0
+offset_top = 670.0
+offset_right = 640.0
+offset_bottom = 760.0
 text = "Do'kon"
+theme_override_font_sizes/font_size = 40
 
 [node name="Version" type="Label" parent="."]
-offset_left = 20.0
-offset_top = 480.0
+offset_left = 40.0
+offset_top = 780.0
 text = "Versiya: ?"
+theme_override_font_sizes/font_size = 30
