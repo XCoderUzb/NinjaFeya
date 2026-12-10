@@ -41,6 +41,10 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates
           mv tpz/templates ~/.local/share/godot/export_templates/4.7.2.stable
 
+      - name: version.json yozish
+        run: |
+          echo "{\"version\": ${GITHUB_RUN_NUMBER}, \"pack\": \"https://github.com/XCoderUzb/NinjaFeya/releases/latest/download/NinjaFeya.pck\"}" > version.json
+
       - name: Imzo kaliti (birinchi marta yaratiladi, keyin repo dan ishlatiladi)
         run: |
           if [ ! -f debug.keystore ]; then
@@ -74,15 +78,6 @@ jobs:
           mkdir -p build
           godot --headless --path . --export-debug "Android" build/NinjaFeya.apk
           godot --headless --path . --export-pack "Android" build/NinjaFeya.pck
-
-           - name: version.json yozish
-        run: |
-          echo "{\"version\": ${GITHUB_RUN_NUMBER}, \"pack\": \"https://github.com/XCoderUzb/NinjaFeya/releases/latest/download/NinjaFeya.pck\"}" > version.json
-
-          git config user.name "build-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add version.json
-          git diff --cached --quiet || (git commit -m "v${GITHUB_RUN_NUMBER} [skip ci]" && git push)
 
       - name: Releases ga chiqarish
         uses: softprops/action-gh-release@v2
