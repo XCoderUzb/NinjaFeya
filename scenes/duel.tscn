@@ -41,9 +41,9 @@ max_value = 100.0
 value = 100.0
 
 [node name="Result" type="Label" parent="UI"]
-offset_left = 490.0
+offset_left = 440.0
 offset_top = 300.0
-offset_right = 790.0
+offset_right = 840.0
 offset_bottom = 360.0
 text = ""
 
