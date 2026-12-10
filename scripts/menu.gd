@@ -7,16 +7,8 @@ extends Control
 
 func _ready() -> void:
 	add_to_group("updater_ui")
-	var coins = GameState.get("coins")
-	if coins == null:
-		coins = 0
-	coins_label.text = "Tangalar: %d" % int(coins)
-	var ver = GameState.get("game_version")
-	if ver == null:
-		ver = 0
-	var v := get_node_or_null("Version")
-	if v:
-		v.text = "Versiya: %d" % int(ver)
+	coins_label.text = "Tangalar: %d" % GameState.coins
+	$Version.text = "Versiya: %d" % GameState.game_version
 	$HostBtn.pressed.connect(_on_host)
 	$JoinBtn.pressed.connect(_on_join)
 	$ShopBtn.pressed.connect(_on_shop)
@@ -38,10 +30,7 @@ func _on_join() -> void:
 		status.text = "Ulanib bo'lmadi, IP ni tekshiring"
 
 func _on_play() -> void:
-	var con = Network.get("connected")
-	if con == null:
-		con = false
-	if con:
+	if Network.connected:
 		get_tree().change_scene_to_file("res://scenes/duel.tscn")
 	elif ResourceLoader.exists("res://scenes/level1.tscn"):
 		get_tree().change_scene_to_file("res://scenes/level1.tscn")
@@ -49,10 +38,5 @@ func _on_play() -> void:
 		status.text = "Xato: daraja fayli topilmadi!"
 
 func on_updated() -> void:
-	status.text = "Yangilanish yuklandi! O'yinni yopib qayta oching."
-	var ver = GameState.get("game_version")
-	if ver == null:
-		ver = 0
-	var v := get_node_or_null("Version")
-	if v:
-		v.text = "Versiya: %d" % int(ver)
+	status.text = "Yangilanish yuklandi! O'yinni qayta oching."
+	$Version.text = "Versiya: %d" % GameState.game_version
