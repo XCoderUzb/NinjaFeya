@@ -7,14 +7,23 @@ extends Control
 
 func _ready() -> void:
 	add_to_group("updater_ui")
-	coins_label.text = "Tangalar: %d" % GameState.coins
+	var coins = GameState.get("coins")
+	if coins == null:
+		coins = 0
+	coins_label.text = "Tangalar: %d" % int(coins)
+	var ver = GameState.get("game_version")
+	if ver == null:
+		ver = 0
 	var v := get_node_or_null("Version")
 	if v:
-		v.text = "Versiya: %d" % GameState.game_version
+		v.text = "Versiya: %d" % int(ver)
 	$HostBtn.pressed.connect(_on_host)
 	$JoinBtn.pressed.connect(_on_join)
-	$ShopBtn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/shop.tscn"))
+	$ShopBtn.pressed.connect(_on_shop)
 	play_btn.pressed.connect(_on_play)
+
+func _on_shop() -> void:
+	get_tree().change_scene_to_file("res://scenes/shop.tscn")
 
 func _on_host() -> void:
 	if Network.host_game():
@@ -29,7 +38,10 @@ func _on_join() -> void:
 		status.text = "Ulanib bo'lmadi, IP ni tekshiring"
 
 func _on_play() -> void:
-	if Network.connected:
+	var con = Network.get("connected")
+	if con == null:
+		con = false
+	if con:
 		get_tree().change_scene_to_file("res://scenes/duel.tscn")
 	elif ResourceLoader.exists("res://scenes/level1.tscn"):
 		get_tree().change_scene_to_file("res://scenes/level1.tscn")
@@ -38,6 +50,9 @@ func _on_play() -> void:
 
 func on_updated() -> void:
 	status.text = "Yangilanish yuklandi! O'yinni yopib qayta oching."
+	var ver = GameState.get("game_version")
+	if ver == null:
+		ver = 0
 	var v := get_node_or_null("Version")
 	if v:
-		v.text = "Versiya: %d" % GameState.game_version
+		v.text = "Versiya: %d" % int(ver)
