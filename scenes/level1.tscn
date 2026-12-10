@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/level.gd" id="1_lvl"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="3_enemy"]
 [ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="4_coin"]
+[ext_resource type="Script" path="res://scripts/touch_button.gd" id="5_touch"]
 
 [sub_resource type="RectangleShape2D" id="f1"]
 size = Vector2(1280, 80)
@@ -82,29 +83,30 @@ position = Vector2(1200, 580)
 shape = SubResource("f4")
 
 [node name="Coin1" parent="." instance=ExtResource("4_coin")]
-position = Vector2(400, 450)
+position = Vector2(400, 440)
 
 [node name="Coin2" parent="." instance=ExtResource("4_coin")]
-position = Vector2(470, 450)
+position = Vector2(470, 440)
 
 [node name="Coin3" parent="." instance=ExtResource("4_coin")]
-position = Vector2(800, 330)
+position = Vector2(800, 320)
 
 [node name="Coin4" parent="." instance=ExtResource("4_coin")]
-position = Vector2(620, 420)
+position = Vector2(620, 410)
 
 [node name="Enemy1" parent="." instance=ExtResource("3_enemy")]
-position = Vector2(950, 630)
+position = Vector2(950, 620)
 
 [node name="Enemy2" parent="." instance=ExtResource("3_enemy")]
-position = Vector2(300, 630)
+position = Vector2(300, 620)
 
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="Coins" type="Label" parent="UI"]
-offset_left = 20.0
+offset_left = 30.0
 offset_top = 20.0
 text = "Tangalar: 0"
+theme_override_font_sizes/font_size = 44
 
 [node name="Result" type="Label" parent="UI"]
 offset_left = 440.0
@@ -112,3 +114,44 @@ offset_top = 300.0
 offset_right = 840.0
 offset_bottom = 360.0
 text = ""
+theme_override_font_sizes/font_size = 48
+
+[node name="LeftBtn" type="Button" parent="UI"]
+offset_left = 30.0
+offset_top = 540.0
+offset_right = 190.0
+offset_bottom = 690.0
+text = "<"
+theme_override_font_sizes/font_size = 64
+script = ExtResource("5_touch")
+action = "move_left"
+
+[node name="RightBtn" type="Button" parent="UI"]
+offset_left = 220.0
+offset_top = 540.0
+offset_right = 380.0
+offset_bottom = 690.0
+text = ">"
+theme_override_font_sizes/font_size = 64
+script = ExtResource("5_touch")
+action = "move_right"
+
+[node name="JumpBtn" type="Button" parent="UI"]
+offset_left = 1060.0
+offset_top = 540.0
+offset_right = 1240.0
+offset_bottom = 690.0
+text = "SAKRASH"
+theme_override_font_sizes/font_size = 36
+script = ExtResource("5_touch")
+action = "jump"
+
+[node name="ShurikenBtn" type="Button" parent="UI"]
+offset_left = 860.0
+offset_top = 540.0
+offset_right = 1030.0
+offset_bottom = 690.0
+text = "SHURIKEN"
+theme_override_font_sizes/font_size = 30
+script = ExtResource("5_touch")
+action = "shuriken"
