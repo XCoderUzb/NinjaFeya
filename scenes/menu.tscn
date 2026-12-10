@@ -49,7 +49,7 @@ offset_left = 20.0
 offset_top = 320.0
 offset_right = 320.0
 offset_bottom = 370.0
-text = "Jangga kirish"
+text = "Yakka o'yin"
 
 [node name="ShopBtn" type="Button" parent="."]
 offset_left = 20.0
@@ -62,4 +62,3 @@ text = "Do'kon"
 offset_left = 20.0
 offset_top = 680.0
 text = "v?"
-
