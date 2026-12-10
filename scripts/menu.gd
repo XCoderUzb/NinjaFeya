@@ -6,11 +6,18 @@ extends Control
 @onready var play_btn: Button = $PlayBtn
 
 func _ready() -> void:
+	add_to_group("updater_ui")
 	coins_label.text = "Tangalar: %d" % GameState.coins
+	$Version.text = "Versiya: %d" % GameState.game_version
 	$HostBtn.pressed.connect(_on_host)
 	$JoinBtn.pressed.connect(_on_join)
 	$ShopBtn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/shop.tscn"))
 	play_btn.pressed.connect(_on_play)
+
+func on_updated() -> void:
+	$Status.text = "Yangilanish yuklandi! O'yinni yopib qayta oching."
+	$Version.text = "Versiya: %d" % GameState.game_version
+
 
 func _on_host() -> void:
 	if Network.host_game():
