@@ -15,8 +15,8 @@ const SKIN_COLORS := {
 	"oq": Color(0.95, 0.95, 0.95),
 }
 
-var hp: int = 100
-var facing: int = 1
+var hp := 100
+var facing := 1
 
 @onready var visual: ColorRect = $Body
 @onready var attack_point: Marker2D = $AttackPoint
@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_sync_pos.rpc(global_position, facing)
 	if Input.is_action_just_pressed("shuriken"):
-		_throw.rpc(facing)
+		_throw.rpc(global_position, facing, get_multiplayer_authority())
 
 @rpc("authority", "call_remote", "unreliable")
 func _sync_pos(pos: Vector2, face: int) -> void:
@@ -50,16 +50,22 @@ func _sync_pos(pos: Vector2, face: int) -> void:
 	visual.scale.x = face
 
 @rpc("any_peer", "call_local", "reliable")
-func _throw(dir: int) -> void:
+func _throw(pos: Vector2, dir: int, owner_id: int) -> void:
 	var s := SHURIKEN_SCENE.instantiate()
 	s.direction = dir
-	s.owner_id = get_multiplayer_authority()
+	s.owner_id = owner_id
 	get_parent().add_child(s)
-	s.global_position = attack_point.global_position
+	s.global_position = pos
 
-@rpc("any_peer", "call_local", "reliable")
+@rpc("authority", "call_local", "reliable")
+func _sync_hp(h: int) -> void:
+	hp = h
+	hp_changed.emit(h)
+
 func take_damage(amount: int) -> void:
+	if not is_multiplayer_authority():
+		return
 	hp = maxi(hp - amount, 0)
-	hp_changed.emit(hp)
+	_sync_hp.rpc(hp)
 	if hp == 0:
 		died.emit()
