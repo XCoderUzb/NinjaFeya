@@ -60,5 +60,5 @@ text = "Do'kon"
 
 [node name="Version" type="Label" parent="."]
 offset_left = 20.0
-offset_top = 680.0
-text = "v?"
+offset_top = 480.0
+text = "Versiya: ?"
