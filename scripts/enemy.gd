@@ -22,8 +22,3 @@ func take_damage(amount: int) -> void:
 		GameState.save_game()
 		get_tree().call_group("hud", "refresh_coins")
 		queue_free()
-
-func _on_hurt(body: Node) -> void:
-	if hit_cd <= 0 and body.is_in_group("players"):
-		hit_cd = 1.0
-		body.take_damage.rpc(20)
