@@ -5,14 +5,23 @@ const VERSION_URL := "https://raw.githubusercontent.com/XCoderUzb/NinjaFeya/main
 
 var http: HTTPRequest
 
-func _ready() -> void:
+ffunc _ready() -> void:
 	http = HTTPRequest.new()
 	http.timeout = 20.0
 	add_child(http)
-	# Oldingi sessiyada yuklangan paketni qo'llaymiz
+	_read_bundled_version()
 	_apply_saved_pack()
-	# So'ng yangilanishni tekshiramiz
 	check_updates.call_deferred()
+
+func _read_bundled_version() -> void:
+	if FileAccess.file_exists("res://version.json"):
+		var f := FileAccess.open("res://version.json", FileAccess.READ)
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			var v := int(d.get("version", 0))
+			if v > GameState.game_version:
+				GameState.game_version = v
+				GameState.save_game()
 
 func _apply_saved_pack() -> void:
 	if FileAccess.file_exists("user://update.pck"):
@@ -52,3 +61,4 @@ func _download_pack(url: String, ver: int) -> void:
 		GameState.game_version = ver
 		GameState.save_game()
 		print("Yangilandi: v", ver)
+		get_tree().call_group("updater_ui", "on_updated")
