@@ -14,22 +14,15 @@ func _ready() -> void:
 	$ShopBtn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/shop.tscn"))
 	play_btn.pressed.connect(_on_play)
 
-func on_updated() -> void:
-	$Status.text = "Yangilanish yuklandi! O'yinni yopib qayta oching."
-	$Version.text = "Versiya: %d" % GameState.game_version
-
-
 func _on_host() -> void:
 	if Network.host_game():
 		status.text = "Xona ochildi! IP: " + Network.get_local_ip()
-		play_btn.text = "Jangga kirish"
 	else:
 		status.text = "Xona ochilmadi, qayta urinib ko'ring"
 
 func _on_join() -> void:
 	if Network.join_game(ip_edit.text.strip_edges()):
-		status.text = "Ulandi!"
-		play_btn.text = "Jangga kirish"
+		status.text = "Ulandi! Endi ikkala telefon ham 'Yakka o'yin' tugmasini bosing."
 	else:
 		status.text = "Ulanib bo'lmadi, IP ni tekshiring"
 
@@ -38,3 +31,7 @@ func _on_play() -> void:
 		get_tree().change_scene_to_file("res://scenes/duel.tscn")
 	else:
 		get_tree().change_scene_to_file("res://scenes/level1.tscn")
+
+func on_updated() -> void:
+	status.text = "Yangilanish yuklandi! O'yinni yopib qayta oching."
+	$Version.text = "Versiya: %d" % GameState.game_version
