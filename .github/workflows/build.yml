@@ -75,9 +75,10 @@ jobs:
           godot --headless --path . --export-debug "Android" build/NinjaFeya.apk
           godot --headless --path . --export-pack "Android" build/NinjaFeya.pck
 
-      - name: version.json ni avtomatik yangilash
+           - name: version.json yozish
         run: |
           echo "{\"version\": ${GITHUB_RUN_NUMBER}, \"pack\": \"https://github.com/XCoderUzb/NinjaFeya/releases/latest/download/NinjaFeya.pck\"}" > version.json
+
           git config user.name "build-bot"
           git config user.email "bot@users.noreply.github.com"
           git add version.json
@@ -91,3 +92,10 @@ jobs:
           files: |
             build/NinjaFeya.apk
             build/NinjaFeya.pck
+
+      - name: version.json ni repoga saqlash
+        run: |
+          git config user.name "build-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add version.json
+          git diff --cached --quiet || (git commit -m "v${GITHUB_RUN_NUMBER} [skip ci]" && git push)
