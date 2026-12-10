@@ -4,6 +4,7 @@ var coins := 0
 var current_skin := "default"
 var owned_skins: Array = ["default"]
 var game_version := 0
+var pack_version := 0
 
 const SAVE_PATH := "user://save.json"
 
@@ -31,6 +32,7 @@ func save_game() -> void:
 		"skin": current_skin,
 		"owned": owned_skins,
 		"ver": game_version,
+		"pack": pack_version,
 	}))
 	f.close()
 
@@ -47,3 +49,4 @@ func load_game() -> void:
 		var o = d.get("owned", ["default"])
 		owned_skins = o if o is Array else ["default"]
 		game_version = int(d.get("ver", 0))
+		pack_version = int(d.get("pack", 0))
